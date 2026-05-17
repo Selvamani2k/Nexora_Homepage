@@ -200,121 +200,86 @@
     }
 
     /* ─── ABOUT / GREEN SECTION ──────────────── */
-
-    /*
-      Figma layout:
-      - Outer container has white bg, provides side padding so green box is NOT full-width
-      - Green box is contained with rounded corners (or sharp) and sits in the center
-      - Image overflows green box top AND bottom
-      - Top-right black square: outside green box, top-right of the outer container
-      - Bottom black square: outside/below green box, roughly center-below the green box
-    */
-
-    .about-outer {
-      position: relative;
-      background: #fff;
-      padding: 40px 60px 60px 60px; /* white space around the green box */
-      overflow: visible;
-    }
-
-    /* Top-right black square — anchored to top-right of outer container */
-    .sq-top-right {
-      position: absolute;
-      top: 40px;        /* aligns with top of green box */
-      right: 60px;      /* aligns with right edge of green box */
-      width: 68px;
-      height: 68px;
-      background: var(--dark);
-      z-index: 10;
-    }
-
-    /* Bottom-center black square — sits just below the green box, ~center */
-    .sq-bottom-center {
-      position: absolute;
-      bottom: 10px;              /* just below green box bottom */
-      left: calc(50% - 34px);   /* centered horizontally */
-      width: 68px;
-      height: 68px;
-      background: var(--dark);
-      z-index: 10;
-    }
-
-    /* The green box itself */
+    
     .about-section {
       background: var(--green);
-      border-radius: 0;
+      padding: 45px 35px;
       position: relative;
       display: flex;
-      align-items: center;
+      align-items: stretch;
+      gap: 60px;
       min-height: 420px;
-      overflow: visible;  /* allow image to overflow */
-      padding: 60px 60px 60px 60px;
+      overflow: hidden;
     }
 
-    .about-text {
-      flex: 1;
-      z-index: 1;
-      padding-right: 60px;
+    .about-section::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 20px;
+      width: 80px; height: 80px;
+      background: var(--dark);
     }
+
+    .about-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - 90px);
+      width: 80px; height: 80px;
+      background: var(--dark);
+    }
+
+    .about-text { flex: 1; z-index: 1; }
 
     .about-text h2 {
-      font-size: 2.4rem;
+      font-size: 2.5rem;
       font-weight: 900;
       color: var(--dark);
-      line-height: 1.18;
-      max-width: 440px;
+      line-height: 1.15;
+      max-width: 500px;
     }
 
     .about-text p {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: #1a1a1a;
       margin-top: 20px;
-      max-width: 420px;
-      line-height: 1.65;
+      max-width: 480px;
+      line-height: 1.6;
     }
 
     .stats-row {
       display: flex;
       gap: 48px;
-      margin-top: 44px;
+      margin-top: 40px;
     }
 
     .stat-item h3 {
-      font-size: 3rem;
+      font-size: 2.8rem;
       font-weight: 900;
       color: var(--dark);
       line-height: 1;
     }
 
     .stat-item p {
-      font-size: 0.87rem;
+      font-size: 0.9rem;
       color: #1a1a1a;
-      margin-top: 6px;
-      font-weight: 500;
+      margin-top: 4px;
+      font-weight: 600;
     }
 
-    /* Image column — overflows green box top and bottom */
     .about-image {
       flex: 0 0 auto;
-      width: 48%;
+      width: 480px;
       position: relative;
-      z-index: 5;
-      /* overflow top and bottom by 50px each side */
-      margin-top: -60px;
-      margin-bottom: -60px;
-      align-self: stretch;
-      display: flex;
-      align-items: stretch;
+      z-index: 1;
     }
 
     .about-image img {
       width: 100%;
-      height: calc(100% + 120px); /* compensate for the negative margins */
+      height: 370px;
       object-fit: cover;
-      border-radius: 20px;
-      display: block;
-      position: relative;
-      top: 0;
+      /*border-radius: var(--border-radius);*/
+      border-radius: 30px 0px 30px 0px;
     }
 
     /* ─── WHAT SETS US APART ─────────────────── */
@@ -920,7 +885,7 @@
     }
 
     @media (max-width: 768px) {
-      .navbar, .hero-section, .about-outer, .about-section,
+      .navbar, .hero-section, .about-section,
       .apart-section, .expertise-section, .blog-section,
       .testimonials-section, .faq-section, footer { padding-left: 20px; padding-right: 20px; }
       .hero-section { flex-direction: column; }
@@ -929,14 +894,12 @@
       .feature-cards, .blog-grid { grid-template-columns: 1fr; }
       .faq-cols { grid-template-columns: 1fr; }
       .about-section { flex-direction: column; }
-      .about-image { width: 100%; margin-top: 0; margin-bottom: 0; }
-      .about-image img { height: 260px; }
+      .about-image { width: 100%; }
       .expertise-item, .expertise-item.reverse { flex-direction: column; }
       .expertise-img { width: 100%; height: 220px; }
       .testimonials-grid, .testimonials-row2 { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; }
       .footer-big-text { font-size: 2.5rem; }
-      .sq-top-right, .sq-bottom-center { display: none; }
     }
   </style>
 </head>
@@ -965,7 +928,7 @@
 <!-- ─── HERO ─────────────────────────────── -->
 <section class="hero-section">
   <div class="hero-image-wrap">
-    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&auto=format&fit=crop&q=80"
+    <img src="E:\Figma\images\hero.jpg"
          alt="Team meeting" />
   </div>
 
@@ -974,7 +937,7 @@
       Transforming Ideas<br />
       into
       <img class="inline-img"
-           src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=300&auto=format&fit=crop&q=80"
+           src="E:\Figma\images\team.jpg"
            alt="team" />
       Digital<br />
       Excellence
@@ -1048,40 +1011,33 @@
     </div>
     <span class="ticker-star">✦</span>
   </div>
-</div>
+</div><br/><br/>
 
 <!-- ─── ABOUT / GREEN SECTION ──────────────── -->
-<div class="about-outer">
-  <!-- Black square: top-right, outside/on-edge of green box -->
-  <div class="sq-top-right"></div>
-  <!-- Black square: bottom-center, below green box -->
-  <div class="sq-bottom-center"></div>
-
-  <section class="about-section">
-    <div class="about-text">
-      <h2>Driven By Creativity and Passion</h2>
-      <p>At Nexora, we combine creativity and technology to deliver outstanding digital solutions. Our team of experts specializes in web design, branding, digital marketing, and more to help your business thrive.</p>
-      <div class="stats-row">
-        <div class="stat-item">
-          <h3>6K+</h3>
-          <p>Team Member</p>
-        </div>
-        <div class="stat-item">
-          <h3>50+</h3>
-          <p>Client Review</p>
-        </div>
-        <div class="stat-item">
-          <h3>10+</h3>
-          <p>Complete Project</p>
-        </div>
+<section class="about-section">
+  <div class="about-text">
+    <h2>Driven By Creativity and Passion</h2>
+    <p>At Nexora, we combine creativity and technology to deliver outstanding digital solutions. Our team of experts specializes in web design, branding, digital marketing, and more to help your business thrive.</p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <h3>6K+</h3>
+        <p>Team Member</p>
+      </div>
+      <div class="stat-item">
+        <h3>50+</h3>
+        <p>Client Review</p>
+      </div>
+      <div class="stat-item">
+        <h3>10+</h3>
+        <p>Complete Project</p>
       </div>
     </div>
-    <div class="about-image">
-      <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?w=900&auto=format&fit=crop&q=80"
-           alt="Creative team working" />
-    </div>
-  </section>
-</div>
+  </div>
+  <div class="about-image">
+    <img src="E:\Figma\images\colleagues.jpg"
+         alt="Creative team working" />
+  </div>
+</section>
 
 <!-- ─── WHAT SETS US APART ─────────────────── -->
 <section class="apart-section">
@@ -1143,7 +1099,7 @@
     <!-- E-commerce -->
     <div class="expertise-item">
       <div class="expertise-img">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&auto=format&fit=crop&q=80"
+        <img src="E:\Figma\images\e-commerce.png"
              alt="E-commerce" />
       </div>
       <div class="expertise-content">
@@ -1172,7 +1128,7 @@
     <!-- Digital Marketing -->
     <div class="expertise-item reverse">
       <div class="expertise-img">
-        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&auto=format&fit=crop&q=80"
+        <img src="E:\Figma\images\digital-marketing.jpg"
              alt="Digital Marketing" />
       </div>
       <div class="expertise-content">
@@ -1201,7 +1157,7 @@
     <!-- Mobile App -->
     <div class="expertise-item">
       <div class="expertise-img">
-        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=700&auto=format&fit=crop&q=80"
+        <img src="E:\Figma\images\mobile-app.jpg"
              alt="Mobile App" />
       </div>
       <div class="expertise-content">
@@ -1230,7 +1186,7 @@
     <!-- Content Strategy -->
     <div class="expertise-item reverse">
       <div class="expertise-img">
-        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&auto=format&fit=crop&q=80"
+        <img src="E:\Figma\images\content-strategy.jpg"
              alt="Content Strategy" />
       </div>
       <div class="expertise-content">
